@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Playlist Maker: Moving On Game</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .game-container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .game-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .game-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #ff6b6b;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .game-subtitle {
+            font-size: 1.2rem;
+            color: #f8f9fa;
+            margin-bottom: 20px;
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #4ecdc4;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #f8f9fa;
+        }
+
+        .level-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .level-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .level-title {
+            font-size: 1.5rem;
+            color: #ffd166;
+        }
+
+        .level-number {
+            background: #ff6b6b;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .song-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .album-art {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+
+        .song-details h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: #f8f9fa;
+        }
+
+        .song-details p {
+            color: #adb5bd;
+        }
+
+        .audio-player {
+            width: 100%;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        .question-container {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .question {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #f8f9fa;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .option.selected {
+            border-color: #4ecdc4;
+            background: rgba(78, 205, 196, 0.2);
+        }
+
+        .option.correct {
+            border-color: #2ecc71;
+            background: rgba(46, 204, 113, 0.2);
+        }
+
+        .option.incorrect {
+            border-color: #e74c3c;
+            background: rgba(231, 76, 60, 0.2);
+        }
+
+        .game-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn {
+            background: #4ecdc4;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: #3db8b0;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .btn-primary {
+            background: #3498db;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+
+        .message-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 300px;
+            z-index: 1000;
+        }
+
+        .message {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .game-over {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .game-over-content {
+            background: #1e3c72;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .game-over-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #ff6b6b;
+        }
+
+        .game-over-message {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #f8f9fa;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .heart-animation {
+            position: fixed;
+            pointer-events: none;
+            animation: floatUp 3s ease-out forwards;
+            z-index: 100;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        .playlist-container {
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .playlist-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #ffd166;
+            text-align: center;
+        }
+
+        .playlist-songs {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .playlist-song {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .playlist-song:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .playlist-song img {
+            width: 50px;
+            height: 50px;
+            border-radius: 5px;
+            margin-right: 10px;
+            object-fit: cover;
+        }
+
+        .playlist-song-info h4 {
+            font-size: 1rem;
+            margin-bottom: 3px;
+            color: #f8f9fa;
+        }
+
+        .playlist-song-info p {
+            font-size: 0.8rem;
+            color: #adb5bd;
+        }
+
+        .ai-voice {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(255, 107, 107, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 107, 107, 0);
+            }
+        }
+
+        .ai-voice i {
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .game-title {
+                font-size: 2rem;
+            }
+            
+            .options {
+                grid-template-columns: 1fr;
+            }
+            
+            .game-stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1 class="game-title">New Playlist Maker</h1>
+            <p class="game-subtitle">Moving On Game: Can you heal your broken heart?</p>
+        </div>
+
+        <div class="game-stats">
+            <div class="stat">
+                <div class="stat-value" id="level">1</div>
+                <div class="stat-label">Level</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="lives">3</div>
+                <div class="stat-label">Lives</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="score">0</div>
+                <div class="stat-label">Score</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="move-on-progress">0%</div>
+                <div class="stat-label">Move On Progress</div>
+            </div>
+        </div>
+
+        <div class="level-container">
+            <div class="level-header">
+                <h2 class="level-title" id="level-title">The Breakup Begins</h2>
+                <div class="level-number" id="level-number">1</div>
+            </div>
+
+            <div class="song-info">
+                <img src="https://picsum.photos/seed/heartbreak1/80/80.jpg" alt="Album Art" class="album-art" id="album-art">
+                <div class="song-details">
+                    <h3 id="song-title">Someone Like You</h3>
+                    <p id="artist-name">Adele</p>
+                </div>
+            </div>
+
+            <audio controls class="audio-player" id="audio-player">
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+
+            <div class="question-container">
+                <p class="question" id="question">Listening to this song, do you feel like you've moved on from your ex?</p>
+                <div class="options" id="options">
+                    <div class="option" data-answer="yes">Yes, I've moved on</div>
+                    <div class="option" data-answer="no">No, still hurting</div>
+                    <div class="option" data-answer="maybe">Maybe, I'm not sure</div>
+                    <div class="option" data-answer="third-party">My ex has a third party now</div>
+                </div>
+            </div>
+
+            <div class="game-controls">
+                <button class="btn" id="submit-btn" disabled>
+                    <i class="fas fa-check"></i> Submit Answer
+                </button>
+                <button class="btn btn-primary" id="hint-btn">
+                    <i class="fas fa-lightbulb"></i> Get Hint
+                </button>
+                <button class="btn btn-danger" id="skip-btn">
+                    <i class="fas fa-forward"></i> Skip Song (-1 Life)
+                </button>
+            </div>
+        </div>
+
+        <div class="playlist-container">
+            <h3 class="playlist-title">Your Healing Playlist</h3>
+            <div class="playlist-songs" id="playlist-songs">
+                <!-- Playlist songs will be dynamically generated -->
+            </div>
+        </div>
+    </div>
+
+    <div class="ai-voice" id="ai-voice">
+        <i class="fas fa-volume-up"></i>
+    </div>
+
+    <div class="message-container" id="message-container"></div>
+
+    <div class="game-over hidden" id="game-over">
+        <div class="game-over-content">
+            <h2 class="game-over-title" id="game-over-title">Game Over</h2>
+            <p class="game-over-message" id="game-over-message">You couldn't move on. Your ex found someone else.</p>
+            <button class="btn" id="restart-btn">
+                <i class="fas fa-redo"></i> Try Again
+            </button>
+        </div>
+    </div>
+
+    <!-- Sound Effects -->
+    <audio id="correct-sound" src="https://www.soundjay.com/buttons/sounds/button-09.mp3" preload="auto"></audio>
+    <audio id="incorrect-sound" src="https://www.soundjay.com/buttons/sounds/button-10.mp3" preload="auto"></audio>
+    <audio id="game-over-sound" src="https://www.soundjay.com/misc/sounds/fail-buzzer-02.mp3" preload="auto"></audio>
+    <audio id="level-complete-sound" src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3" preload="auto"></audio>
+
+    <script>
+        // Game data with 100 levels
+        const levels = [
+            // Level 1-5: Example levels
+            {
+                id: 1,
+                title: "The Breakup Begins",
+                song: "Someone Like You",
+                artist: "Adele",
+                image: "https://picsum.photos/seed/heartbreak1/80/80.jpg",
+                audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+                question: "Listening to this song, do you feel like you've moved on from your ex?",
+                options: [
+                    { text: "Yes, I've moved on", answer: "yes", correct: true },
+                    { text: "No, still hurting", answer: "no", correct: false },
+                    { text: "Maybe, I'm not sure", answer: "maybe", correct: false },
+                    { text: "My ex has a third party now", answer: "third-party", correct: false }
+                ],
+                hint: "Remember that moving on is a process, not a destination.",
+                aiMessage: "Breakups hurt, but you're stronger than you think."
+            },
+            {
+                id: 2,
+                title: "The Sad Hours",
+                song: "All Too Well",
+                artist: "Taylor Swift",
+                image: "https://picsum.photos/seed/heartbreak2/80/80.jpg",
+                audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+                question: "Does this song make you think about your past relationship?",
+                options: [
+                    { text: "Yes, all the time", answer: "yes", correct: false },
+                    { text: "No, not anymore", answer: "no", correct: true },
+                    { text: "Sometimes, but I'm getting better", answer: "maybe", correct: true },
+                    { text: "My ex moved on with someone else", answer: "third-party", correct: false }
+                ],
+                hint: "It's okay to remember, but don't live in the past.",
+                aiMessage: "Memories are just stories we tell ourselves. You can write a new chapter."
+            },
+            {
+                id: 3,
+                title: "The Anger Phase",
+                song: "Since U Been Gone",
+                artist: "Kelly Clarkson",
+                image: "https://picsum.photos/seed/heartbreak3/80/80.jpg",
+                audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+                question: "Do you feel angry about what happened in your relationship?",
+                options: [
+                    { text: "Yes, very angry", answer: "yes", correct: false },
+                    { text: "No, I've let it go", answer: "no", correct: true },
+                    { text: "Sometimes, but I'm working on it", answer: "maybe", correct: true },
+                    { text: "I'm angry because there's a third party", answer: "third-party", correct: false }
+                ],
+                hint: "Anger is a normal part of healing, but don't let it consume you.",
+                aiMessage: "Anger is just hurt's bodyguard. Let it go and heal the real pain."
+            },
+            {
+                id: 4,
+                title: "The Rebound",
+                song: "Hot N Cold",
+                artist: "Katy Perry",
+                image: "https://picsum.photos/seed/heartbreak4/80/80.jpg",
+                audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
+                question: "Have you thought about getting into a new relationship just to forget your ex?",
+                options: [
+                    { text: "Yes, I want a rebound", answer: "yes", correct: false },
+                    { text: "No, I need to heal first", answer: "no", correct: true },
+                    { text: "Maybe, but I'm not sure", answer: "maybe", correct: false },
+                    { text: "My ex already rebounded with someone else", answer: "third-party", correct: false }
+                ],
+                hint: "Rebounds might feel good temporarily, but they often delay real healing.",
+                aiMessage: "Don't use someone as a bandage for your wounds. Heal yourself first."
+            },
+            {
+                id: 5,
+                title: "The Third Wheel",
+                song: "You Belong With Me",
+                artist: "Taylor Swift",
+                image: "https://picsum.photos/seed/heartbreak5/80/80.jpg",
+                audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3",
+                question: "Have you seen your ex with someone new and felt like a third wheel?",
+                options: [
+                    { text: "Yes, it was painful", answer: "yes", correct: false },
+                    { text: "No, I haven't seen them", answer: "no", correct: true },
+                    { text: "Yes, but I'm okay now", answer: "maybe", correct: true },
+                    { text: "I'm the third party in someone else's relationship", answer: "third-party", correct: false }
+                ],
+                hint: "What's meant for you will never miss you, and what misses you was never meant for you.",
+                aiMessage: "Seeing your ex with someone else can hurt, but remember your worth isn't defined by their choices."
+            }
+        ];
+
+        // Generate levels 6-100
+        for (let i = 6; i <= 100; i++) {
+            const level = {
+                id: i,
+                title: `Level ${i}`,
+                song: `Song ${i}`,
+                artist: `Artist ${i}`,
+                image: `https://picsum.photos/seed/level${i}/80/80.jpg`,
+                audio: `https://www.soundhelix.com/examples/mp3/SoundHelix-Song-${(i % 15) + 1}.mp3`,
+                question: `Question for level ${i}`,
+                options: [
+                    { text: "Yes, I've moved on", answer: "yes", correct: true },
+                    { text: "No, still hurting", answer: "no", correct: false },
+                    { text: "Maybe, I'm not sure", answer: "maybe", correct: false },
+                    { text: "My ex has a third party now", answer: "third-party", correct: false }
+                ],
+                hint: `Hint for level ${i}`,
+                aiMessage: `AI message for level ${i}`
+            };
+            levels.push(level);
+        }
+
+        // Playlist songs
+        const playlistSongs = [
+            {
+                title: "Thank U, Next",
+                artist: "Ariana Grande",
+                image: "https://picsum.photos/seed/playlist1/50/50.jpg",
+                audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3"
+            },
+            {
+                title: "Stronger",
+                artist: "Kelly Clarkson",
+                image: "https://picsum.photos/seed/playlist2/50/50.jpg",
+                audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3"
+            },
+            {
+                title: "Shake It Off",
+                artist: "Taylor Swift",
+                image: "https://picsum.photos/seed/playlist3/50/50.jpg",
+                audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3"
+            },
+            {
+                title: "Survivor",
+                artist: "Destiny's Child",
+                image: "https://picsum.photos/seed/playlist4/50/50.jpg",
+                audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3"
+            }
+        ];
+
+        // Game state
+        let currentLevel = 1;
+        let lives = 3;
+        let score = 0;
+        let moveOnProgress = 0;
+        let selectedOption = null;
+        let gameActive = true;
+
+        // DOM elements
+        const levelElement = document.getElementById('level');
+        const livesElement = document.getElementById('lives');
+        const scoreElement = document.getElementById('score');
+        const moveOnProgressElement = document.getElementById('move-on-progress');
+        const levelTitleElement = document.getElementById('level-title');
+        const levelNumberElement = document.getElementById('level-number');
+        const albumArtElement = document.getElementById('album-art');
+        const songTitleElement = document.getElementById('song-title');
+        const artistNameElement = document.getElementById('artist-name');
+        const audioPlayerElement = document.getElementById('audio-player');
+        const questionElement = document.getElementById('question');
+        const optionsContainer = document.getElementById('options');
+        const submitBtn = document.getElementById('submit-btn');
+        const hintBtn = document.getElementById('hint-btn');
+        const skipBtn = document.getElementById('skip-btn');
+        const playlistSongsContainer = document.getElementById('playlist-songs');
+        const aiVoiceBtn = document.getElementById('ai-voice');
+        const messageContainer = document.getElementById('message-container');
+        const gameOverElement = document.getElementById('game-over');
+        const gameOverTitleElement = document.getElementById('game-over-title');
+        const gameOverMessageElement = document.getElementById('game-over-message');
+        const restartBtn = document.getElementById('restart-btn');
+
+        // Sound effects
+        const correctSound = document.getElementById('correct-sound');
+        const incorrectSound = document.getElementById('incorrect-sound');
+        const gameOverSound = document.getElementById('game-over-sound');
+        const levelCompleteSound = document.getElementById('level-complete-sound');
+
+        // Initialize game
+        function initGame() {
+            loadLevel(currentLevel);
+            renderPlaylist();
+            
+            // Event listeners
+            submitBtn.addEventListener('click', submitAnswer);
+            hintBtn.addEventListener('click', showHint);
+            skipBtn.addEventListener('click', skipLevel);
+            aiVoiceBtn.addEventListener('click', playAIMessage);
+            restartBtn.addEventListener('click', restartGame);
+            
+            // Auto-play audio when level loads
+            audioPlayerElement.addEventListener('loadeddata', () => {
+                if (gameActive) {
+                    audioPlayerElement.play().catch(e => {
+                        console.log("Auto-play was prevented. User interaction required.");
+                    });
+                }
+            });
+        }
+
+        // Load level
+        function loadLevel(levelId) {
+            const level = levels.find(l => l.id === levelId);
+            if (!level) {
+                // Game completed
+                gameCompleted();
+                return;
+            }
+
+            // Update UI
+            levelElement.textContent = levelId;
+            levelTitleElement.textContent = level.title;
+            levelNumberElement.textContent = levelId;
+            albumArtElement.src = level.image;
+            songTitleElement.textContent = level.song;
+            artistNameElement.textContent = level.artist;
+            audioPlayerElement.src = level.audio;
+            questionElement.textContent = level.question;
+
+            // Clear previous options
+            optionsContainer.innerHTML = '';
+            
+            // Add new options
+            level.options.forEach(option => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.textContent = option.text;
+                optionElement.dataset.answer = option.answer;
+                optionElement.addEventListener('click', selectOption);
+                optionsContainer.appendChild(optionElement);
+            });
+
+            // Reset selected option
+            selectedOption = null;
+            submitBtn.disabled = true;
+            
+            // Load and play audio
+            audioPlayerElement.load();
+        }
+
+        // Select option
+        function selectOption(e) {
+            // Remove previous selection
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Add selection to clicked option
+            e.target.classList.add('selected');
+            selectedOption = e.target.dataset.answer;
+            submitBtn.disabled = false;
+        }
+
+        // Submit answer
+        function submitAnswer() {
+            if (!selectedOption || !gameActive) return;
+            
+            const level = levels.find(l => l.id === currentLevel);
+            const selectedOptionData = level.options.find(opt => opt.answer === selectedOption);
+            
+            // Disable options
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+            
+            // Show correct/incorrect
+            if (selectedOptionData.correct) {
+                // Correct answer
+                score += 10;
+                moveOnProgress += 10;
+                showMessage("Great! You're moving on!", "success");
+                createHeartAnimation(true);
+                correctSound.play();
+                
+                // Mark selected option as correct
+                document.querySelector('.option.selected').classList.add('correct');
+            } else {
+                // Incorrect answer
+                lives--;
+                showMessage("Ouch! That hurt. -1 life", "error");
+                createHeartAnimation(false);
+                incorrectSound.play();
+                
+                // Mark selected option as incorrect
+                document.querySelector('.option.selected').classList.add('incorrect');
+                
+                // Show correct answer
+                const correctOption = document.querySelector(`.option[data-answer="${level.options.find(opt => opt.correct).answer}"]`);
+                correctOption.classList.add('correct');
+                
+                // Check game over
+                if (lives <= 0) {
+                    setTimeout(gameOver, 1500);
+                    return;
+                }
+            }
+            
+            // Update UI
+            updateGameStats();
+            
+            // Disable submit button
+            submitBtn.disabled = true;
+            
+            // Play level complete sound
+            levelCompleteSound.play();
+            
+            // Move to next level after delay
+            setTimeout(() => {
+                currentLevel++;
+                loadLevel(currentLevel);
+            }, 2000);
+        }
+
+        // Show hint
+        function showHint() {
+            const level = levels.find(l => l.id === currentLevel);
+            showMessage(level.hint, "info");
+        }
+
+        // Skip level
+        function skipLevel() {
+            if (!gameActive) return;
+            
+            lives--;
+            updateGameStats();
+            showMessage("Song skipped. -1 life", "warning");
+            incorrectSound.play();
+            
+            if (lives <= 0) {
+                gameOver();
+                return;
+            }
+            
+            currentLevel++;
+            loadLevel(currentLevel);
+        }
+
+        // Play AI message
+        function playAIMessage() {
+            const level = levels.find(l => l.id === currentLevel);
+            
+            // Check if browser supports speech synthesis
+            if ('speechSynthesis' in window) {
+                // Create a new SpeechSynthesisUtterance
+                const utterance = new SpeechSynthesisUtterance(level.aiMessage);
+                
+                // Set voice parameters
+                utterance.rate = 1.0;
+                utterance.pitch = 1.0;
+                utterance.volume = 1.0;
+                
+                // Find a female voice if available
+                const voices = speechSynthesis.getVoices();
+                const femaleVoice = voices.find(voice => voice.name.includes('Female') || voice.name.includes('Google UK English Female'));
+                
+                if (femaleVoice) {
+                    utterance.voice = femaleVoice;
+                }
+                
+                // Speak the message
+                speechSynthesis.speak(utterance);
+                
+                // Visual feedback
+                aiVoiceBtn.style.animation = 'none';
+                setTimeout(() => {
+                    aiVoiceBtn.style.animation = 'pulse 2s infinite';
+                }, 100);
+            } else {
+                // Fallback: show the message in a notification
+                showMessage(level.aiMessage, "info");
+            }
+        }
+
+        // Update game stats
+        function updateGameStats() {
+            livesElement.textContent = lives;
+            scoreElement.textContent = score;
+            moveOnProgressElement.textContent = `${Math.min(moveOnProgress, 100)}%`;
+        }
+
+        // Show message
+        function showMessage(text, type) {
+            const messageElement = document.createElement('div');
+            messageElement.className = 'message';
+            
+            // Add icon based on type
+            let icon = '';
+            switch(type) {
+                case 'success':
+                    icon = '<i class="fas fa-check-circle"></i> ';
+                    break;
+                case 'error':
+                    icon = '<i class="fas fa-times-circle"></i> ';
+                    break;
+                case 'warning':
+                    icon = '<i class="fas fa-exclamation-triangle"></i> ';
+                    break;
+                case 'info':
+                    icon = '<i class="fas fa-info-circle"></i> ';
+                    break;
+            }
+            
+            messageElement.innerHTML = icon + text;
+            messageContainer.appendChild(messageElement);
+            
+            // Remove message after delay
+            setTimeout(() => {
+                messageElement.style.opacity = '0';
+                setTimeout(() => {
+                    messageContainer.removeChild(messageElement);
+                }, 500);
+            }, 3000);
+        }
+
+        // Create heart animation
+        function createHeartAnimation(isPositive) {
+            const heart = document.createElement('div');
+            heart.className = 'heart-animation';
+            heart.innerHTML = isPositive ? 
+                '<i class="fas fa-heart" style="color: #2ecc71; font-size: 2rem;"></i>' : 
+                '<i class="fas fa-heart-broken" style="color: #e74c3c; font-size: 2rem;"></i>';
+            
+            // Position randomly at the bottom
+            heart.style.left = `${Math.random() * window.innerWidth}px`;
+            heart.style.bottom = '20px';
+            
+            document.body.appendChild(heart);
+            
+            // Remove after animation
+            setTimeout(() => {
+                document.body.removeChild(heart);
+            }, 3000);
+        }
+
+        // Render playlist
+        function renderPlaylist() {
+            playlistSongsContainer.innerHTML = '';
+            
+            playlistSongs.forEach(song => {
+                const songElement = document.createElement('div');
+                songElement.className = 'playlist-song';
+                songElement.innerHTML = `
+                    <img src="${song.image}" alt="${song.title}">
+                    <div class="playlist-song-info">
+                        <h4>${song.title}</h4>
+                        <p>${song.artist}</p>
+                    </div>
+                `;
+                
+                songElement.addEventListener('click', () => {
+                    // Play the selected song
+                    audioPlayerElement.src = song.audio;
+                    audioPlayerElement.play();
+                    showMessage(`Now playing: ${song.title} by ${song.artist}`, "info");
+                });
+                
+                playlistSongsContainer.appendChild(songElement);
+            });
+        }
+
+        // Game over
+        function gameOver() {
+            gameActive = false;
+            gameOverSound.play();
+            gameOverElement.classList.remove('hidden');
+            gameOverTitleElement.textContent = "Game Over";
+            gameOverMessageElement.textContent = "You couldn't move on. Your ex found someone else. Don't worry, you can try again!";
+        }
+
+        // Game completed
+        function gameCompleted() {
+            gameActive = false;
+            gameOverElement.classList.remove('hidden');
+            gameOverTitleElement.textContent = "Congratulations!";
+            gameOverMessageElement.textContent = "You've successfully moved on! Your heart is healed and you're ready for new beginnings.";
+        }
+
+        // Restart game
+        function restartGame() {
+            currentLevel = 1;
+            lives = 3;
+            score = 0;
+            moveOnProgress = 0;
+            gameActive = true;
+            
+            updateGameStats();
+            loadLevel(currentLevel);
+            gameOverElement.classList.add('hidden');
+        }
+
+        // Initialize the game when the page loads
+        window.addEventListener('DOMContentLoaded', initGame);
+        
+        // Load voices for speech synthesis
+        window.speechSynthesis.onvoiceschanged = function() {
+            // Voices are loaded and available
+        };
+    </script>
+</body>
+</html>
